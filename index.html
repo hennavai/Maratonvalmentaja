@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12251f">
+<meta name="description" content="Henkilökohtainen maratonharjoittelun seuranta ja mukautuva valmentaja.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Maratonvalmentaja</title>
+<style>
+:root{--bg:#f4f6f2;--card:#fff;--ink:#17231e;--muted:#6b7871;--green:#176b4b;--green2:#dff1e7;--line:#e4e9e4;--orange:#f4a340;--shadow:0 8px 26px #10281a0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:18px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}.eyebrow{font-size:11px;letter-spacing:.13em;font-weight:800;color:var(--green)}h1{font-size:27px;margin:3px 0 0;letter-spacing:-.04em}.mark{width:48px;height:48px;border-radius:16px;background:#dceee3;display:grid;place-items:center;font-size:25px}.hero{background:#12251f;color:white;border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}.hero small{color:#c3d6ca}.hero h2{font-size:24px;margin:5px 0 14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#ffffff12;border:1px solid #ffffff16;padding:10px;border-radius:14px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:#c3d6ca}.tabs{display:flex;gap:6px;background:#e8ede8;padding:5px;border-radius:14px;margin:16px 0}.tabs button{flex:1;border:0;background:transparent;padding:10px 6px;border-radius:10px;color:#617067;font-weight:700}.tabs button.active{background:white;color:var(--ink);box-shadow:0 2px 7px #12251f12}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:12px}.pill{border-radius:99px;background:#edf2ed;color:#506057;padding:5px 9px;font-size:11px;font-weight:750}.pill.done{background:var(--green2);color:var(--green)}.progress{height:9px;border-radius:99px;background:#e9eee9;overflow:hidden;margin:12px 0 7px}.progress>i{display:block;height:100%;background:#23865b;border-radius:99px;width:0}.workout{border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}.workout.done{background:#f6fbf7;border-color:#cfe6d6}.check{width:23px;height:23px;accent-color:var(--green)}.worktitle{font-weight:800}.worksub{font-size:12px;color:var(--muted);margin-top:2px}.km{width:68px;border:1px solid var(--line);border-radius:9px;padding:7px;text-align:right}.primary,.secondary,.danger{border:0;border-radius:12px;padding:11px 14px;font-weight:800}.primary{background:var(--green);color:white}.secondary{background:#eaf1eb;color:var(--green)}.danger{background:#fff0eb;color:#9b432d}.full{width:100%}h2.section{font-size:18px;margin:18px 0 8px}.coach{background:#e5f2e9;border:1px solid #d2e7d8;border-radius:17px;padding:15px}.coach strong{color:#155b3e}.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:750;font-size:13px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink)}.field textarea{min-height:78px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px}.weeknav button{border:1px solid var(--line);background:white;border-radius:10px;padding:8px 12px}.note{font-size:12px;color:var(--muted)}.record{border-top:1px solid var(--line);padding:10px 0}.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#12251f;color:white;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);display:none;max-width:90%;z-index:5}
+@media(min-width:600px){.app{padding-top:28px}.hero{padding:24px}.card{padding:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="eyebrow">MARATONPROJEKTI · 2027</div><h1>Kohti maalia</h1></div><div class="mark">🏃</div></header>
+<section class="hero">
+  <small>MARATON · 10.9.2027</small>
+  <h2>Askel kerrallaan.</h2>
+  <div class="stats">
+    <div class="stat"><b>4:30</b><span>Alustava tavoite</span></div>
+    <div class="stat"><b id="heroKm">11 km</b><span>Tämän viikon juostu</span></div>
+    <div class="stat"><b id="heroDone">2/3</b><span>Harjoitusta kuitattu</span></div>
+  </div>
+</section>
+<nav class="tabs">
+ <button class="active" data-tab="week">Viikko</button><button data-tab="coach">Valmentaja</button><button data-tab="history">Kehitys</button>
+</nav>
+<main id="week">
+ <div class="row"><div><div class="eyebrow">HARJOITUSKALENTERI</div><h2 class="section" id="weekTitle">Viikon ohjelma</h2></div><span class="pill" id="weekBadge">Paluu rytmiin</span></div>
+ <div class="card">
+  <div class="row"><b>Viikon eteneminen</b><b id="progressText">11 / 21 km</b></div>
+  <div class="progress"><i id="progressBar"></i></div>
+  <div class="row tiny muted"><span id="doneCount">2/3 harjoitusta</span><span id="remaining">10 km suunnitteilla</span></div>
+ </div>
+ <div id="workouts"></div>
+ <div class="card">
+  <b>Viikon yhteenveto</b>
+  <p class="note" id="weekSummary">Toteutuneet lenkit ja suunnitelma.</p>
+  <button class="secondary full" id="addRun">+ Lisää toteutunut harjoitus</button>
+ </div>
+</main>
+<main id="coach" class="hidden">
+ <div class="eyebrow">MUKAUTUVA HARJOITTELU</div><h2 class="section">Valmentajan tilannekuva</h2>
+ <div class="coach" id="coachAdvice"></div>
+ <div class="card">
+  <h2 class="section" style="margin-top:0">Miten voit tänään?</h2>
+  <div class="field"><label for="feel">Yleinen vire</label><select id="feel"><option>Hyvä ja palautunut</option><option selected>Normaali</option><option>Väsynyt</option><option>Poikkeuksellisen väsynyt</option></select></div>
+  <div class="field"><label for="soreness">Jalkojen tuntemus</label><select id="soreness"><option>Ei kipua tai arkuutta</option><option>Lievää lihasarkuutta</option><option>Selvää kipua</option><option>Kipu muuttaa askellusta</option></select></div>
+  <div class="field"><label for="ill">Sairastelun oireita?</label><select id="ill"><option>Ei</option><option>Lievä nuha / kurkun ärsytys</option><option>Kuume tai yleisoireita</option><option>Rintaoireita tai poikkeavaa hengenahdistusta</option></select></div>
+  <div class="field"><label for="rpe">Viimeisimmän lenkin rasittavuus (1–10)</label><input id="rpe" type="number" min="1" max="10" value="4"></div>
+  <div class="field"><label for="coachNote">Lisätiedot valmentajalle</label><textarea id="coachNote" placeholder="Esim. yöunet, jalat, sää, miltä lenkki tuntui..."></textarea></div>
+  <button class="primary full" id="updateCoach">Päivitä valmentajan suositus</button>
+  <button class="secondary full" id="nextWeek" style="margin-top:9px">Luo seuraavan viikon ohjelma</button>
+  <p class="note">Uusi viikko mitoitetaan kirjattujen kilometrien ja palautumisarvion perusteella. Ohjelmaa voi muokata myöhemmin.</p>
+ </div>
+ <div class="card"><b>Valmentajan periaate</b><p class="note">Ohjelma mukautuu toteutuneisiin harjoituksiin ja palautumiseen. Väliin jääneitä lenkkejä ei siirretä väkisin seuraavalle viikolle. Tavoitevauhti ei mene terveyden edelle.</p></div>
+</main>
+<main id="history" class="hidden">
+ <div class="eyebrow">PITKÄN AIKAVÄLIN KEHITYS</div><h2 class="section">Juoksuhistoria</h2>
+ <div class="grid2">
+  <div class="card"><div class="muted tiny">Puolimaraton</div><h2 style="margin:5px 0">2:06:00</h2><div class="note">21,1 km · 5:58/km</div></div>
+  <div class="card"><div class="muted tiny">Maratontavoite</div><h2 style="margin:5px 0">4:30:00</h2><div class="note">Noin 6:24/km</div></div>
+ </div>
+ <div class="card"><b>Kirjatut harjoitukset</b><div id="historyList" class="note" style="margin-top:8px"></div></div>
+ <div class="card"><b>Omat tiedot</b><div class="field"><label>Maratonpäivä</label><input value="10.9.2027" disabled></div><div class="field"><label>Tavoiteaika</label><input value="4 h 30 min" disabled></div><p class="note">Tavoite on alustava ja sitä arvioidaan harjoituskauden aikana.</p><button class="danger full" id="reset">Tyhjennä tämän laitteen harjoitusdata</button></div>
+</main>
+<div class="footer">Tallentuu automaattisesti tälle laitteelle · Maratonvalmentaja</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='marathon-coach-fi-v1';
+const initial={
+ weekStart:'2026-12-28',
+ runs:[
+  {id:'a',date:'2026-12-28',day:'Ma',title:'Kevyt juoksu',km:6,done:true,actual:6,detail:'Toteutunut lenkki.'},
+  {id:'b',date:'2026-12-30',day:'Ke',title:'Kevyt juoksu',km:5,done:true,actual:5,detail:'Toteutunut lenkki.'},
+  {id:'c',date:'2026-12-31',day:'To',title:'Rauhallinen pitkä lenkki',km:10,done:false,actual:0,detail:'Suunniteltu lenkki. Vain jos olo on täysin normaali.'}
+ ],
+ history:[{date:'Lähtötaso',title:'Puolimaraton',km:21.1,time:'2:06:00',note:'Ensimmäiset 18 km tuntuivat helpoilta, viimeiset 3 km raskailta.'}],
+ feel:'Normaali',soreness:'Ei kipua tai arkuutta',ill:'Ei',rpe:4,coachNote:''
+};
+let state=load();
+function load(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(initial)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function fmtDate(s){return new Date(s+'T12:00:00').toLocaleDateString('fi-FI',{day:'numeric',month:'numeric'})}
+function addDays(s,n){let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+function weekday(s){return ['Su','Ma','Ti','Ke','To','Pe','La'][new Date(s+'T12:00:00').getDay()]}
+function weekKm(){return state.runs.filter(r=>r.done).reduce((a,r)=>a+Number(r.actual||r.km||0),0)}
+function planKm(){return state.runs.reduce((a,r)=>a+Number(r.km||0),0)}
+function toast(t){let x=document.querySelector('#toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2300)}
+function render(){
+ const done=state.runs.filter(r=>r.done).length,km=weekKm(),plan=planKm();
+ document.querySelector('#heroKm').textContent=km.toFixed(km%1?1:0)+' km';
+ document.querySelector('#heroDone').textContent=done+'/'+state.runs.length;
+ document.querySelector('#weekTitle').textContent=fmtDate(state.weekStart)+' – '+fmtDate(addDays(state.weekStart,6));
+ document.querySelector('#progressText').textContent=km.toFixed(1)+' / '+plan.toFixed(1)+' km';
+ document.querySelector('#progressBar').style.width=Math.min(100,plan?km/plan*100:0)+'%';
+ document.querySelector('#doneCount').textContent=done+'/'+state.runs.length+' harjoitusta';
+ document.querySelector('#remaining').textContent=Math.max(0,plan-km).toFixed(1)+' km suunnitelmasta jäljellä';
+ document.querySelector('#workouts').innerHTML=state.runs.map(r=>`<article class="workout ${r.done?'done':''}">
+ <div class="row"><div style="display:flex;align-items:center;gap:10px;min-width:0"><input class="check" type="checkbox" data-done="${r.id}" ${r.done?'checked':''}><div><div class="worktitle">${r.day} · ${r.title}</div><div class="worksub">${fmtDate(r.date)} · ${r.detail||''}</div></div></div><span class="pill ${r.done?'done':''}">${r.done?'Tehty':'Suunniteltu'}</span></div>
+ <div class="row" style="margin:12px 0 0 33px"><label class="tiny muted">Toteutunut km <input class="km" type="number" min="0" max="100" step=".1" value="${r.done?(r.actual??r.km):r.km}" data-km="${r.id}"></label><button class="secondary" data-edit="${r.id}">Muokkaa</button></div></article>`).join('');
+ document.querySelector('#weekSummary').textContent=done===state.runs.length?'Kaikki tämän viikon suunnitellut harjoitukset on kuitattu. Arvioi vielä palautuminen ennen seuraavaa viikkoa.':`${done} harjoitusta kuitattu. Suunnitelmaa saa muuttaa palautumisen mukaan.`;
+ document.querySelector('#historyList').innerHTML=state.history.slice().reverse().map(h=>`<div class="record"><b>${h.date} · ${h.title}</b><br>${h.km} km ${h.time?'· '+h.time:''}<br>${h.note||''}</div>`).join('');
+ document.querySelector('#feel').value=state.feel;document.querySelector('#soreness').value=state.soreness;document.querySelector('#ill').value=state.ill;document.querySelector('#rpe').value=state.rpe;document.querySelector('#coachNote').value=state.coachNote;
+ coach();
+ document.querySelectorAll('[data-done]').forEach(el=>el.onchange=()=>{let r=state.runs.find(x=>x.id===el.dataset.done);r.done=el.checked;if(r.done)r.actual=Number(r.actual||r.km);save();toast(r.done?'Harjoitus merkitty tehdyksi':'Merkintä poistettu')});
+ document.querySelectorAll('[data-km]').forEach(el=>el.onchange=()=>{let r=state.runs.find(x=>x.id===el.dataset.km);r.km=Number(el.value)||0;if(r.done)r.actual=r.km;save()});
+ document.querySelectorAll('[data-edit]').forEach(el=>el.onclick=()=>editRun(el.dataset.edit));
+}
+function coach(){
+ let msg='',tone='Hyvältä näyttää';
+ if(state.ill.includes('Kuume')||state.ill.includes('Rintaoireita')){tone='Pidä taukoa';msg='Älä tee juoksuharjoitusta nyt. Kuumeen, rintaoireiden tai poikkeavan hengenahdistuksen yhteydessä vältä harjoittelua. Hakeudu terveydenhuollon arvioon, jos oireet ovat voimakkaita, jatkuvat tai huolestuttavat.'}
+ else if(state.soreness.includes('askellusta')||state.soreness.includes('Selvää kipua')){tone='Kevennä';msg='Jätä juoksu väliin ja selvitä kivun syy. Älä harjoittele kivun läpi, varsinkaan jos askellus muuttuu.'}
+ else if(state.feel.includes('Poikkeuksellisen')||state.feel==='Väsynyt'||state.rpe>=8){tone='Palautuminen ensin';msg='Pidä lepopäivä tai tee kevyt kävely. Seuraavaa lenkkiä kannattaa lyhentää tai siirtää, kunnes olo on normaali.'}
+ else if(state.soreness.includes('Lievää')||state.ill.includes('Lievä')){tone='Tarkkaile oloa';msg='Pidä harjoittelu kevyenä. Jos oireet pahenevat tai yleisvointi laskee, jätä lenkki väliin. Älä lisää vauhtia tai matkaa.'}
+ else {tone='Jatka maltillisesti';msg='Tämänhetkisten vastaustesi perusteella kevyt harjoittelu voi jatkua. Pidä lenkit puhevauhtisina ja lisää kuormitusta vasta, kun palautuminen on hyvää.'}
+ const done=state.runs.filter(r=>r.done).length;
+ document.querySelector('#coachAdvice').innerHTML=`<div class="eyebrow">VALMENTAJAN SUOSITUS</div><h2 style="margin:5px 0 8px">${tone}</h2><p style="margin:0">${msg}</p><p class="note" style="margin:10px 0 0">Viikolla kuitattu ${done}/${state.runs.length} harjoitusta · ${weekKm().toFixed(1)} km.</p>`;
+}
+function editRun(id){let r=state.runs.find(x=>x.id===id);let title=prompt('Harjoituksen nimi',r.title);if(title===null)return;let km=prompt('Suunniteltu matka kilometreinä',r.km);if(km===null)return;r.title=title;r.km=Number(km)||0;if(r.done)r.actual=r.km;save()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));['week','coach','history'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));});
+document.querySelector('#addRun').onclick=()=>{let km=prompt('Kuinka monta kilometriä juoksit?','5');if(km===null||!Number(km))return;let title=prompt('Harjoituksen kuvaus','Kevyt juoksu')||'Juoksu';let date=new Date().toISOString().slice(0,10);state.runs.push({id:'x'+Date.now(),date,day:'Lisätty',title,km:Number(km),done:true,actual:Number(km),detail:'Lisätty jälkikäteen'});state.history.push({date:fmtDate(date),title,km:Number(km),note:'Kirjattu harjoitus'});save();toast('Harjoitus lisätty')};
+document.querySelector('#updateCoach').onclick=()=>{state.feel=document.querySelector('#feel').value;state.soreness=document.querySelector('#soreness').value;state.ill=document.querySelector('#ill').value;state.rpe=Number(document.querySelector('#rpe').value)||4;state.coachNote=document.querySelector('#coachNote').value;save();toast('Valmentajan arvio päivitetty')};
+document.querySelector('#nextWeek').onclick=()=>{
+ state.feel=document.querySelector('#feel').value;state.soreness=document.querySelector('#soreness').value;state.ill=document.querySelector('#ill').value;state.rpe=Number(document.querySelector('#rpe').value)||4;state.coachNote=document.querySelector('#coachNote').value;
+ const completedKm=weekKm();
+ let factor=1;
+ if(state.ill!=='Ei'||state.soreness.includes('askellusta')||state.soreness.includes('Selvää kipua')||state.feel.includes('Poikkeuksellisen'))factor=.65;
+ else if(state.feel==='Väsynyt'||state.rpe>=8||state.soreness.includes('Lievää')||state.ill.includes('Lievä'))factor=.8;
+ else if(completedKm<14)factor=.95;
+ const target=Math.max(9,Math.round(completedKm*factor));
+ const km=[Math.max(3,Math.round(target*.25)),Math.max(3,Math.round(target*.30)),Math.max(4,Math.round(target*.45))];
+ const start=addDays(state.weekStart,7);
+ state.history.push({date:'Viikko '+fmtDate(state.weekStart),title:'Viikkoyhteenveto',km:completedKm,note:`Suunniteltu ${planKm()} km, toteutui ${completedKm} km. Vire: ${state.feel}.`});
+ state.weekStart=start;
+ state.runs=[
+  {id:'n'+Date.now()+'a',date:addDays(start,0),day:weekday(addDays(start,0)),title:'Kevyt juoksu',km:km[0],done:false,actual:0,detail:'Rauhallinen puhevauhti.'},
+  {id:'n'+Date.now()+'b',date:addDays(start,2),day:weekday(addDays(start,2)),title:'Kevyt peruslenkki',km:km[1],done:false,actual:0,detail:'Ei vauhtiharjoittelua.'},
+  {id:'n'+Date.now()+'c',date:addDays(start,5),day:weekday(addDays(start,5)),title:'Pitkä rauhallinen lenkki',km:km[2],done:false,actual:0,detail:'Lyhennä tai jätä väliin, jos palautuminen ei ole kunnossa.'}
+ ];
+ save();document.querySelector('[data-tab="week"]').click();toast('Seuraavan viikon ohjelma luotu')
+};
+document.querySelector('#reset').onclick=()=>{if(confirm('Poistetaanko kaikki tämän laitteen harjoitustiedot?')){localStorage.removeItem(KEY);state=structuredClone(initial);save();toast('Tiedot palautettu aloitustilaan')}};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

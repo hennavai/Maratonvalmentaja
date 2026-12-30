@@ -1,0 +1,21 @@
+MARATONVALMENTAJA – PWA-paketti
+
+Sisältö:
+- index.html: sovellus
+- manifest.webmanifest: asennusmääritykset
+- sw.js: offline-välimuisti
+- icon.svg: sovelluskuvake
+
+Käyttö:
+1. Pura ZIP-tiedosto.
+2. Julkaise KAIKKI neljä tiedostoa HTTPS-verkkopalvelussa (esim. GitHub Pages).
+3. Avaa julkaistu osoite puhelimen selaimessa.
+4. iPhone/Safari: Jaa -> Lisää Koti-valikkoon.
+   Android/Chrome: valikko -> Lisää aloitusnäyttöön / Asenna sovellus.
+
+Huom:
+- Asennus aloitusnäyttöön edellyttää HTTPS-osoitetta (localhost on kehityspoikkeus).
+- Harjoitusdata tallentuu selaimen paikalliseen tallennustilaan kyseisellä laitteella.
+- Tiedot eivät synkronoidu laitteiden välillä eikä niitä varmuuskopioida pilveen.
+- Valmentajan suositus on sääntöpohjainen, ei lääketieteellinen arvio.
+- Viikkonäkymän esimerkkidata alkaa 28.12.2026 ja sisältää käyttäjän kertomat 6 km + 5 km sekä suunnitellun 10 km lenkin.
